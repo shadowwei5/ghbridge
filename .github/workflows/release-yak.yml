@@ -1,0 +1,25 @@
+name: release-yak
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        type: string
+
+jobs:
+  package:
+    runs-on: [self-hosted, Windows, rhino8]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and pack
+        shell: pwsh
+        run: |
+          ./scripts/build-gha.ps1
+          ./scripts/pack-yak.ps1 -Version "${{ inputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghbridge-yak
+          path: build/yak/*.yak
+      # Deliberately no `yak push` step. Publishing to McNeel is a manual,
+      # separately approved release action.

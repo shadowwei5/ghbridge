@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GHBridge/GHBridge/schema/request.schema.json",
+  "title": "GHBridge request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "command"],
+  "properties": {
+    "request_id": { "type": "string", "minLength": 1 },
+    "command": {
+      "type": "string",
+      "enum": [
+        "ping", "status", "new_document", "open_document", "inspect_document",
+        "patch", "solve", "bake", "export_port", "save_document", "rollback", "stop"
+      ]
+    },
+    "args": { "type": "object", "default": {} },
+    "snapshot": { "type": "boolean", "default": true }
+  }
+}

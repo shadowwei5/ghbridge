@@ -1,0 +1,14 @@
+{
+  "request_id": "00000000-0000-4000-8000-000000000001",
+  "command": "ping",
+  "status": "ok",
+  "result": {
+    "running": true,
+    "document_loaded": false,
+    "object_count": 0,
+    "queue_dir": "C:\\Users\\example\\AppData\\Local\\GHBridge\\queue",
+    "pid": 1234,
+    "session": "example"
+  },
+  "elapsed_ms": 1
+}

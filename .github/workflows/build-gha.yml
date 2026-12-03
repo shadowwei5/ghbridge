@@ -1,0 +1,27 @@
+name: build-gha
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    # Requires a licensed Rhino 8.9 installation on the runner.
+    # Do not replace this with a hosted runner that lacks Rhino.
+    runs-on: [self-hosted, Windows, rhino8]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: pwsh
+        run: ./scripts/build-gha.ps1
+      - name: Verify no Rhino binaries in package
+        shell: pwsh
+        run: |
+          $dlls = Get-ChildItem src/GHBridge/bin/Release/net7.0-windows -Filter *.dll |
+            Where-Object { $_.Name -in @("RhinoCommon.dll","Grasshopper.dll","GH_IO.dll") }
+          if ($dlls) { throw "Rhino binaries were copied; check Private=false" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghbridge-gha
+          path: src/GHBridge/bin/Release/net7.0-windows/GhBridge.dll

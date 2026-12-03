@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GHBridge/GHBridge/schema/response.schema.json",
+  "title": "GHBridge response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "command", "status"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "command": { "type": "string" },
+    "status": { "enum": ["ok", "error"] },
+    "result": {},
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" }
+      }
+    },
+    "elapsed_ms": { "type": "integer", "minimum": 0 },
+    "snapshot": { "type": "string" },
+    "rolled_back": { "type": "boolean" }
+  }
+}
