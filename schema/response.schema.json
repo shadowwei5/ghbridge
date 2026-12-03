@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/GHBridge/GHBridge/schema/response.schema.json",
+  "$id": "https://github.com/shadowwei5/ghbridge/schema/response.schema.json",
   "title": "GHBridge response",
   "type": "object",
   "additionalProperties": false,

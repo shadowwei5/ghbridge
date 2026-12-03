@@ -4,7 +4,7 @@ version: __VERSION__
 authors:
 - 程唯
 description: A local JSON file-queue bridge for Grasshopper document editing.
-url: https://github.com/GHBridge/GHBridge
+url: https://github.com/shadowwei5/ghbridge
 keywords:
 - grasshopper
 - automation
